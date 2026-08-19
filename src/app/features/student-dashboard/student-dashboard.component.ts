@@ -1,0 +1,48 @@
+import { Component, inject, signal, computed } from "@angular/core";
+
+import { rxResource } from "@angular/core/rxjs-interop";
+
+import { CourseService } from "../../services/course.service";
+import { CourseCardComponent } from "../../ui/course-card/course-card.component";
+import { Course } from "../../models/course.model";
+import { EnrollmentListComponent } from "../enrollment-list/enrollment-list.component";
+import { DashboardSummaryComponent } from "../dashboard-summary/dashboard-summary.component";
+
+@Component({
+  selector: "app-student-dashboard",
+  standalone: true,
+  imports: [
+    CourseCardComponent,
+    EnrollmentListComponent,
+    DashboardSummaryComponent,
+  ],
+  templateUrl: "./student-dashboard.component.html",
+  styleUrl: "./student-dashboard.component.scss",
+})
+export class StudentDashboardComponent {
+  private api = inject(CourseService);
+
+  studentName = signal("Liya Kebede");
+  earnedCredits = signal(45);
+
+  graduationStatus = computed(() =>
+    this.earnedCredits() >= 120
+      ? "Eligible for Graduation"
+      : "In Progress"
+  );
+
+  selectedCourse = signal<Course | null>(null);
+
+  coursesResource = rxResource({
+    stream: () => this.api.getAll(),
+  });
+
+  registerForClass() {
+    this.earnedCredits.update((c) => c + 3);
+  }
+
+  handleEnroll(course: Course) {
+    this.selectedCourse.set(course);
+    console.log("Enrollment requested for:", course.title);
+  }
+}

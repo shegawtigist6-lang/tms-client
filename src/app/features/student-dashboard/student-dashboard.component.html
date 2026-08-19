@@ -1,0 +1,44 @@
+<!-- Existing header content -->
+<h2>Welcome, {{ studentName() }}</h2>
+<p>Credits Earned: {{ earnedCredits() }}</p>
+<p>Graduation Status: {{ graduationStatus() }}</p>
+
+<button (click)="registerForClass()">Register for a Class (+3 credits)</button>
+
+<hr />
+
+<!-- Centralized State Widgets -->
+<div style="display: flex; gap: 20px; margin-bottom: 20px;">
+  <div style="flex: 1;">
+    <tms-enrollment-list></tms-enrollment-list>
+  </div>
+  <div style="flex: 1;">
+    <tms-dashboard-summary></tms-dashboard-summary>
+  </div>
+</div>
+
+<hr />
+
+<!-- Updated Course Catalog with rxResource signals -->
+<h3>Course Catalog</h3>
+
+@if (coursesResource.isLoading()) {
+  <p>Fetching courses from the server...</p>
+} @else if (coursesResource.error()) {
+  <p class="error">Could not load courses. Make sure your .NET API is running.</p>
+} @else {
+  @for (course of coursesResource.value()!; track course.id) {
+    <tms-course-card
+      [course]="course"
+      (enrollClicked)="handleEnroll($event)">
+    </tms-course-card>
+  } @empty {
+    <p>No courses are available this term.</p>
+  }
+}
+
+@if (selectedCourse(); as picked) {
+  <p class="selection-hint">
+    Last enrollment request: {{ picked.title }} ({{ picked.code }})
+  </p>
+}

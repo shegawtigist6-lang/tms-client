@@ -1,0 +1,23 @@
+<h3>
+  <a [routerLink]="['/courses', course().id]">
+    {{ course().title }} ({{ course().code }})
+  </a>
+</h3>
+
+<p>Enrolled {{ course().enrollmentCount }} of {{ course().maxCapacity }} seats</p>
+
+<p [class.closed]="course().enrollmentCount >= course().maxCapacity">
+  {{ course().enrollmentCount >= course().maxCapacity ? "Full" : "Accepting enrollments" }}
+</p>
+
+<button 
+  [disabled]="course().enrollmentCount >= course().maxCapacity"
+  (click)="enrollClicked.emit(course())">
+  Enroll
+</button>
+
+<button 
+  class="delete-btn"
+  (click)="onDelete()">
+  Delete
+</button>

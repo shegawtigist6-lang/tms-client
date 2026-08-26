@@ -14,7 +14,14 @@ import { Enrollment } from '../../models/enrollment.model';
 })
 export class EnrollmentListComponent {
   readonly store = inject(EnrollmentStore);
-  displayedColumns: string[] = ['studentName', 'courseName', 'status', 'actions'];
+
+  displayedColumns: string[] = [
+    'studentName',
+    'courseTitle',
+    'status',
+    'actions'
+  ];
+
   dataSource = new MatTableDataSource<Enrollment>();
 
   readonly paginator = viewChild.required(MatPaginator);

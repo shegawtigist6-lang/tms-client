@@ -2,6 +2,7 @@ import { Component, inject, input, output } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { Course } from "../../models/course.model";
 import { CourseStore } from "../../store/course.store";
+import { AuthService } from "../../services/auth.service"; // AuthService ን አስመጣን (Import)
 
 @Component({
   selector: "tms-course-card",
@@ -11,6 +12,9 @@ import { CourseStore } from "../../store/course.store";
   styleUrl: "./course-card.component.scss",
 })
 export class CourseCardComponent {
+  // AuthService  (Inject)
+  readonly auth = inject(AuthService);
+  
   readonly store = inject(CourseStore);
 
   course = input.required<Course>();

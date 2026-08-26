@@ -16,8 +16,11 @@
   Enroll
 </button>
 
-<button 
-  class="delete-btn"
-  (click)="onDelete()">
-  Delete
-</button>
+<!-- Admin  -->
+@if (auth.hasRole('Admin')) {
+  <button 
+    class="delete-btn"
+    (click)="onDelete()">
+    Delete
+  </button>
+}

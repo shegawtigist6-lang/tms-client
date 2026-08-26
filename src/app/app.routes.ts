@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { roleGuard } from './guards/role.guard';
+import { AdminCourseListComponent } from './features/admin-course-list/admin-course-list.component';
 
 export const routes: Routes = [
   {
@@ -36,11 +38,17 @@ export const routes: Routes = [
         (m) => m.EnrollmentListComponent
       ),
   },
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   {
-  path: 'grade-submission',
-  loadComponent: () =>
-    import('./features/grade-submission/grade-submission.component')
-      .then(m => m.GradeSubmissionComponent)
-}
+    path: 'grade-submission',
+    loadComponent: () =>
+      import('./features/grade-submission/grade-submission.component').then(
+        (m) => m.GradeSubmissionComponent
+      ),
+  },
+  {
+    path: 'admin/courses',
+    component: AdminCourseListComponent,
+    canActivate: [roleGuard('Admin')],
+  },
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
 ];

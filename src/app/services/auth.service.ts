@@ -20,6 +20,11 @@ export class AuthService {
 
   currentUser = signal<TmsUser | null>(null);
 
+  // Added return type and null to satisfy the interceptor requirement without errors
+  getAccessToken(): string | null {
+    return null; 
+  }
+
   async login(credentials: LoginRequest): Promise<TmsUser> {
     await firstValueFrom(
       this.http.post<void>(
@@ -67,11 +72,20 @@ export class AuthService {
 
   hasRole(role: string): boolean {
     const user = this.currentUser();
-
+    // Admin always has permissions, otherwise check if the user's role matches the required role
     return user?.role === role || user?.role === 'Admin';
   }
 
-  logout() {
-    this.currentUser.set(null);
+  async logout(): Promise<void> {
+    try {
+      // Send a request to the logout endpoint if available to clear the cookie on the server
+      await firstValueFrom(
+        this.http.post('/api/v2/auth/logout', {}, { withCredentials: true })
+      );
+    } catch {
+      // Even if a server error occurs, local state cleanup still proceeds
+    } finally {
+      this.currentUser.set(null);
+    }
   }
 }
